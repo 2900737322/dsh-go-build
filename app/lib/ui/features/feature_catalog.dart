@@ -431,7 +431,7 @@ final featureSections = <FeatureSection>[
 /// (androidSystemFeaturesProvider).
 final _sectionsWithoutAndroid = <FeatureSection>[
   for (final section in featureSections)
-    section.items.any((item) => item.id == 'phone')
+    section.items.any((item) => item.id == 'phone' || item.id == 'voice-input')
         ? FeatureSection.localized(
             section.titleIn,
             [
@@ -485,7 +485,7 @@ List<FeatureSection> _withoutPhone(List<FeatureSection> base) => [
             section.titleIn,
             [
               for (final item in section.items)
-                if (item.id != 'phone') item,
+                if (item.id != 'phone' && item.id != 'voice-input') item,
             ],
             note: section.note,
             id: section.id,
