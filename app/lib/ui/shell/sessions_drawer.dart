@@ -1074,9 +1074,15 @@ class IdentityBar extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
     final host = ref.watch(activeHostProvider);
-    final name = ref.watch(hostNameProvider(host)) ?? (host.isLocal ? l10n.commonThisPhone : l10n.commonRemoteHost);
+    // [slim] 没有内置引擎的构建：本机作当前主机时，这里显示「远程主机 · 添加 SSH 主机」，
+    // 不要露出「本机 · 出错了」这种死路。
+    final engineLess = ref.watch(localRuntimeProvider.select((s) => s.status.error?.startsWith('manifest:') ?? false));
+    final noLocal = engineLess && host.isLocal;
+    final name = noLocal
+        ? l10n.commonRemoteHost
+        : (ref.watch(hostNameProvider(host)) ?? (host.isLocal ? l10n.commonThisPhone : l10n.commonRemoteHost));
     final view = watchHostStatus(ref, host, showRelayPath: true);
-    final statusLabel = view.label;
+    final statusLabel = noLocal ? l10n.remoteAddSshHost : view.label;
     final tint = hostKindTint(host.kind);
     return Padding(
       // Same 10 / 20 grid as the rows above: the highlight's edge at 10, the
