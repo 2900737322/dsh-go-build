@@ -111,7 +111,7 @@ bool runtimeStepAsks(RuntimeStatus status) =>
 /// True for a build that ships no native runtime at all (this slim fork: the
 /// bundle is stripped, so the native side reports a missing manifest). Such a
 /// build is remote-only: nothing to install, nothing to ask about it.
-bool isEngineLess(RuntimeStatus status) => status.error?.startsWith('manifest:') ?? false;
+bool isEngineLess(RuntimeStatus status) => const bool.fromEnvironment('DSH_SLIM_NO_ENGINE');
 
 /// App root: waits for settings and the native runtime to report in, then shows
 /// onboarding or the home shell, and auto-starts the local engine once per launch
