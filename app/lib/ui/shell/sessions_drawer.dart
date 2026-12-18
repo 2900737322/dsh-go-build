@@ -1076,7 +1076,7 @@ class IdentityBar extends ConsumerWidget {
     final host = ref.watch(activeHostProvider);
     // [slim] 没有内置引擎的构建：本机作当前主机时，这里显示「远程主机 · 添加 SSH 主机」，
     // 不要露出「本机 · 出错了」这种死路。
-    final engineLess = ref.watch(localRuntimeProvider.select((s) => s.status.error?.startsWith('manifest:') ?? false));
+    const engineLess = bool.fromEnvironment('DSH_SLIM_NO_ENGINE');
     final noLocal = engineLess && host.isLocal;
     final name = noLocal
         ? l10n.commonRemoteHost
