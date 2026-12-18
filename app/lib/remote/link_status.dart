@@ -290,9 +290,10 @@ abstract class HostLink {
 /// Exponential backoff with full jitter: 1, 2, 4 … capped at [max].
 class Backoff {
   Backoff({
-    this.initial = const Duration(seconds: 1),
-    this.max = const Duration(seconds: 30),
-    this.maxAttempts = 8,
+    // [slim] 手机网络刚恢复时等半分钟才重试太难受：0.5s 起，8s 封顶，多试几次
+    this.initial = const Duration(milliseconds: 500),
+    this.max = const Duration(seconds: 8),
+    this.maxAttempts = 12,
     math.Random? random,
   }) : _random = random ?? math.Random();
 
