@@ -38,7 +38,7 @@ class HostChip extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final host = ref.watch(activeHostProvider);
     // [slim] 这个构建没有本机引擎：本机作当前主机时，这个胶囊没有意义（它只会显示「本机 · 出错了」）
-    final engineLess = ref.watch(localRuntimeProvider.select((s) => s.status.error?.startsWith('manifest:') ?? false));
+    const engineLess = bool.fromEnvironment('DSH_SLIM_NO_ENGINE');
     if (engineLess && host.isLocal) return const SizedBox.shrink();
     final name = ref.watch(hostNameProvider(host)) ?? (host.isLocal ? l10n.commonThisPhone : l10n.commonRemoteHost);
     final view = watchHostStatus(ref, host);
