@@ -488,7 +488,11 @@ class _RootGateState extends ConsumerState<RootGate> {
       }
 
       // [slim] 这个构建没有本机引擎：没有远程主机就先把远程主机页打开，省得停在「引擎未运行」。
-      if (_step == null && !_remoteOffered && isEngineLess(runtimeStatus!) && ref.read(activeHostProvider).isLocal) {
+      if (_step == null &&
+          !_remoteOffered &&
+          runtimeStatus != null &&
+          isEngineLess(runtimeStatus) &&
+          ref.read(activeHostProvider).isLocal) {
         _remoteOffered = true;
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted) unawaited(_useRemote());
